@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byte Guard Corporation</title>
+    <style>
+        /* Reset dan variabel warna */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #131313;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-primary: #00ff41;
+            --accent-secondary: #00cc33;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-primary);
+            animation: blink 2s infinite;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background-color: var(--bg-primary);
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: var(--text-secondary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-secondary);
+        }
+
+        /* Section Style */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+        }
+
+        /* Content Sections */
+        .content-section {
+            background-color: var(--bg-secondary);
+            padding: 60px 0;
+        }
+
+        .content-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .content-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .content-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .content-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-tertiary);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 65, 0.1);
+        }
+
+        .card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+        }
+
+        /* Team Members */
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            background-color: var(--bg-tertiary);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid var(--accent-primary);
+        }
+
+        .team-member h3 {
+            margin-bottom: 10px;
+            color: var(--accent-primary);
+        }
+
+        .team-member p {
+            color: var(--text-secondary);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-primary);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-primary);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-primary) }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background-color: var(--bg-secondary);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-150%);
+                transition: transform 0.3s;
+                border-top: 1px solid var(--border-color);
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .header-container {
+                position: relative;
+            }
+
+            .content-container {
+                flex-direction: column;
+            }
+
+            .content-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Byte<span>Guard</span></a>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#sub-unit">Sub Unit</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="typing-effect">Welcome to The</h1>
+            <h1 class="typing-effect">Official Portal</h1>
+            <h1 class="typing-effect">of Byte Guard</h1>
+            <h1 class="typing-effect">Corporation</h1>
+            <p>Innovate to Educate and Foster Excellence in Technology.</p>
+            <p>We are SATU TEAM.</p>
+            <a href="#contact" class="cta-button">Contact Person</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="content-section">
+        <div class="container">
+            <h2 class="section-title">ByteG Information</h2>
+            <div class="content-container">
+                <div class="content-text">
+                    <h3>Byte Guard Corporation</h3>
+                    <p>Byte Guard Corporation (BGCORP) is a company focused on developing competencies in the fields of information technology, business education, and cyber security.</p>
+                    <p>Now present in the roleplayer community, it was officially launched on November 01, 2024.</p>
+                </div>
+                <div class="content-image">
+                    <img src="A.png" alt="Data center modern dengan rak server dan lampu biru">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sub Unit Section -->
+    <section id="sub-unit">
+        <div class="container">
+            <h2 class="section-title">Sub Unit</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>SSTA (Synthara Science and Technology Academy)</h3>
+                    <p>SSTA merupakan sebuah grup sistem trainee universitas yang dibangun pada tanggal 31 Juli 2024. Sistem ini berfokus pada pembelajaran akademis dengan kurikulum yang konsisten dan terarah. Setiap generasi di SSTA diwajibkan mengikuti kelas inti, khususnya di bidang informatika dan matematika, sebagai dasar utama pengembangan kemampuan analitis dan logis. SSTA menekankan pentingnya penguasaan ilmu dasar yang kokoh sebelum melangkah pada penerapan lebih lanjut.</p>
+                </div>
+                <div class="card">
+                    <h3>ELITE (Excellent Learning Institute Technology and Education)</h3>
+                    <p>ELITE merupakan sebuah grup sistem trainee universitas yang dibangun pada tanggal 1 November 2024. Berbeda dengan sistem lainnya, ELITE mengusung konsep pembelajaran dengan tema yang berganti di setiap generasinya. Setiap angkatan diberikan tantangan utama yang disesuaikan dengan tema tersebut, sehingga mahasiswa tidak hanya berkembang secara akademis, tetapi juga diasah dalam kreativitas serta pemecahan masalah berdasarkan tema yang berbeda-beda.</p>
+                </div>
+                <div class="card">
+                    <h3>NACS (National Agency Cyber Security)</h3>
+                    <p>NACS merupakan sebuah grup sistem trainee non universitas yang dibangun pada tanggal 1 November 2024. Sistem ini dirancang dengan fokus utama pada pengembangan kemampuan analisis dan ketajaman berpikir dalam bidang keamanan siber. Setiap trainee di NACS akan mendapatkan tugas berupa tantangan untuk memecahkan berbagai sandi, kode, hingga skenario.</p>
+                </div>
+                <div class="card">
+                    <h3>Clash of Champions by ByteG</h3>
+                    <p>Clash of Champions by ByteG merupakan sebuah kompetisi tahunan yang pertama kali diselenggarakan pada tanggal 17 Agustus 2024 dengan sebutan Season 1. Ajang ini dirancang sebagai wadah persaingan sehat antar peserta dari berbagai grup yang ada di roleplayer pf whatsapp untuk menunjukkan kemampuan terbaik mereka dalam bidang akademik, teknologi, maupun kreativitas. Setiap musim, Clash of Champions menghadirkan format kompetisi yang menantang, dengan tingkat kesulitan yang terus berkembang dari tahun ke tahun.</p>
+                </div>
+                <div class="card">
+                    <h3>IPTEK (Institut Pendidikan Teknologi Nusantara)</h3>
+                    <p>IPTEK merupakan sebuah grup sistem trainee universitas yang dibangun pada tanggal 23 September 2025. Sistem ini menekankan pada perkuliahan yang mengintegrasikan pembelajaran berbasis nasional maupun internasional. Materi yang diberikan dirancang sekompleks mungkin namun tetap dengan metode penyampaian yang mudah dipahami. Selain itu, setiap mahasiswa menghadapi tantangan utama yang disesuaikan dengan jurusan masing-masing, sehingga mereka dapat mengasah kemampuan sesuai dengan bidang keilmuan yang ditekuni.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Top Management</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <img src="౨ৎ.jpg" alt="Ahli keamanan siber profesional dengan kacamata">
+                    <h3>Khansa Luthfiah</h3>
+                    <p>The Architect</p>
+                </div>
+                <div class="team-member">
+                    <img src="baek songmin.jpg" alt="Ilmuwan data perempuan dengan banyak layar yang menampilkan kode">
+                    <h3>Michelle Raedelyssa</h3>
+                    <p>The Architect</p>
+                </div>
+                <div class="team-member">
+                    <img src="☆ ⊹_・゜.jpg" alt="Spesialis jaringan TI di lingkungan ruang server">
+                    <h3>Agam Pandawara</h3>
+                    <p>The Catalyst</p>
+                </div>
+                <div class="team-member">
+                    <img src="Kim Yoo Jung.jpg" alt="Pengembang perangkat lunak yang bekerja pada algoritma enkripsi">
+                    <h3>Zoya Agatha</h3>
+                    <p>The Catalyst</p>
+                </div>
+                <div class="team-member">
+                    <img src="Hyunjae 💗.jpg" alt="Pengembang perangkat lunak yang bekerja pada algoritma enkripsi">
+                    <h3>Egillbraht Dietrichson</h3>
+                    <p>The Catalyst</p>
+                </div>
+                <div class="team-member">
+                    <img src="scoups.jpg" alt="Pengembang perangkat lunak yang bekerja pada algoritma enkripsi">
+                    <h3>Eknath Dhemarion</h3>
+                    <p>The Striker</p>
+                </div>
+                <div class="team-member">
+                    <img src="itzy chaeryeong remini icons.jpg" alt="Pengembang perangkat lunak yang bekerja pada algoritma enkripsi">
+                    <h3>Rimajeewa Aksarayu</h3>
+                    <p>The Regent</p>
+                </div>
+                <div class="team-member">
+                    <img src="✫.jpg" alt="Pengembang perangkat lunak yang bekerja pada algoritma enkripsi">
+                    <h3>Gavran</h3>
+                    <p>The Handler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Submit Feedback</h2>
+            <div class="content-container">
+                <div class="content-text">
+                    <h3>Feedback or Suggestions</h3>
+                    <p>Got any feedback or suggestions for Byte Guard Corporation? Just fill out this form, your message will go straight to ByteG's official email and our team will make sure it gets to the right people.</p>
+                    <p>Email: ByteG.Corp@gmail.com<br>
+                    Telepon: (62)83867443920</p>
+                </div>
+                <div class="content-image">
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Generation</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Byte Guard</h3>
+                    <p>Innovate to Educate and Foster Excellence in Technology.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Service</h3>
+                    <ul>
+                        <li><a href="#">Workshop</a></li>
+                        <li><a href="#">Discussion</a></li>
+                        <li><a href="#">Problem Reporting</a></li>
+                        <li><a href="#">Public Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#sub-unit">Sub Unit</a></li>
+                        <li><a href="#team">Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="ByteG.Corp@gmail.com">ByteG.Corp@gmail.com</li>
+                        <li><a href="tel:083867443920">083867443920</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Byte Guard Corporation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk mobile menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('nav ul');
+            
+            menuToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+            
+            // Tutup menu saat diklik di luar
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('nav') && !event.target.closest('.menu-toggle')) {
+                    nav.classList.remove('active');
+                }
+            });
+            
+            // Smooth scroll untuk navigasi
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Tutup menu mobile setelah klik
+                    nav.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
